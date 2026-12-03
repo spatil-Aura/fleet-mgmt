@@ -83,7 +83,7 @@ table.mvd tbody tr:nth-child(even) td{background:#f9f9f9}
 .plate{display:inline-flex;align-items:center;gap:6px}
 .plate i{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:68px;height:34px;background:#9b9b9b;border:1px solid #7d7d7d;border-radius:3px;color:#fff;font:600 13px/1 "Open Sans",sans-serif;font-style:normal;letter-spacing:.5px}
 .plate i small{font-size:5px;letter-spacing:0;margin-top:2px;opacity:.9}
-.actions{display:flex;gap:8px}.numcell{display:inline-flex;align-items:center;gap:12px}.numbox{background:#ededed;border:1px solid #c8c8c8;border-radius:5px;padding:4px 12px;height:40px;width:110px;display:flex;align-items:center;font:400 16px "Open Sans",sans-serif;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pen{background:none;border:0;padding:4px;border-radius:4px;cursor:pointer;display:inline-flex}.pen svg{width:18px;height:18px;fill:#0288d1}.pen:hover{background:#e6f3fa}.pen:focus-visible{outline:2px solid #0288d1}.numin{background:#fff;color:#333;border:1px solid #c8c8c8;border-radius:5px;padding:4px 8px;height:32px;width:120px;font:14px "Open Sans",sans-serif;color-scheme:light}.numin::placeholder{color:#757575}.numin:focus{outline:2px solid #0288d1;outline-offset:0;border-color:#0288d1}
+.actions{display:flex;gap:8px}.numcell{display:inline-flex;align-items:center;gap:12px}.numbox{background:#ededed;border:1px solid #c8c8c8;border-radius:5px;padding:4px 12px;height:40px;width:110px;display:flex;align-items:center;font:400 16px "Open Sans",sans-serif;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pen{background:none;border:0;padding:4px;border-radius:4px;cursor:pointer;display:inline-flex}.pen svg{width:18px;height:18px;fill:#0288d1}.pen:hover svg{fill:#28588b}.pen:focus-visible{outline:2px solid #0288d1}.numin{background:#fff;color:#333;border:1px solid #c8c8c8;border-radius:5px;padding:4px 8px;height:32px;width:120px;font:14px "Open Sans",sans-serif;color-scheme:light}.numin::placeholder{color:#757575}.numin:focus{outline:2px solid #0288d1;outline-offset:0;border-color:#0288d1}
 .pager{display:flex;justify-content:center;align-items:center;gap:2px;background:#f1f1f1;border:1px solid #c8c8c8;border-top:0;padding:6px}
 .pager button{min-width:36px;height:36px;border:0;background:transparent;color:#6c757d;font:14px "Open Sans",sans-serif;cursor:pointer;border-radius:3px}
 .pager button.on{background:#0288d1;color:#fff}
@@ -331,8 +331,8 @@ const SCREENS = {
     const tag = v => v.done ? '<span class="tag ok">Complete</span>'
       : `<span class="tip" tabindex="0"><span class="tag need">Needed</span><span class="pop" role="tooltip">No passing emissions test on file for this vehicle.</span></span>`;
     const rows = pv.map(v => `<tr><td><button type="button" class="lnk" data-out="Vehicle record for ${esc(v.name)}">${esc(v.name)}</button></td><td>${plate(v.plate)}</td><td>${v.exp}</td>
-      <td class="emis">${tag(v)}</td><td class="chg"><span class="numcell"><span class="numbox">${esc(v.num)}</span><button type="button" class="pen" data-act="editNum" data-id="${v.id}" title="Edit Owner Equipment Number" aria-label="Edit Owner Equipment Number for ${esc(v.name)}">${I.edit}</button></span></td>
-      <td><div class="actions"><button type="button" class="pill sm btn--default" data-act="removeVehicle" data-id="${v.id}">Remove</button></div></td></tr>`).join('')
+      <td class="emis">${tag(v)}</td><td class="chg"><span class="numcell"><span class="numbox">${esc(v.num)}</span><button type="button" class="pen" data-act="editNum" data-id="${v.id}" title="Edit" aria-label="Edit Owner Equipment Number for ${esc(v.name)}">${I.edit}</button></span></td>
+      <td><div class="actions" style="justify-content:center"><button type="button" class="pill sm btn--default" data-act="removeVehicle" data-id="${v.id}">Remove</button></div></td></tr>`).join('')
       || '<tr><td colspan="6">No records found</td></tr>';
     const pbtn = (lbl, p, dis, on) => `<button type="button" ${dis ? 'disabled' : ''} class="${on ? 'on' : ''}" data-act="page" data-p="${p}" aria-label="Page ${lbl}">${lbl}</button>`;
     let pager = pbtn('«', 1, S.page === 1) + pbtn('‹', S.page - 1, S.page === 1);
@@ -353,11 +353,10 @@ const SCREENS = {
       </div>
       <div class="tblhead"><h2>Vehicles in Fleet</h2><div style="display:flex;align-items:center;gap:20px"><button type="button" class="addlink chg" data-act="csv">${I.dl}Download CSV</button><input class="filter" id="filter" placeholder="Filter..." value="${esc(S.q)}" aria-label="Filter vehicles"></div></div>
       <div class="tblwrap"><table class="mvd"><thead><tr><th>Vehicle</th><th class="sort" data-act="sort" data-k="plate">License Plate ${arr('plate')}</th><th class="sort" data-act="sort" data-k="exp">Expiration ${arr('exp')}</th>
-        <th class="sort chg" data-act="sort" data-k="emis" style="text-align:center">Emissions Needed? ${arr('emis')}</th><th class="sort" data-act="sort" data-k="num">Owner Equipment Number ${arr('num')}</th><th class="chg">Vehicle Actions</th></tr></thead>
+        <th class="sort chg" data-act="sort" data-k="emis" style="text-align:center">Emissions Needed? ${arr('emis')}</th><th class="sort" data-act="sort" data-k="num">Owner Equipment Number ${arr('num')}</th><th class="chg" style="text-align:center">Vehicle Actions</th></tr></thead>
         <tbody>${rows}</tbody></table></div>
       <div class="pager">${pager}</div>
-      <div style="margin-top:26px"><button type="button" class="btn btn--default chg" data-act="removeFleet" ${fleetActive() ? '' : 'disabled'}>${I.trash}Remove Fleet</button>
-        <p class="chg" style="margin:8px 0 0;font-size:16px;color:#555">Once you Remove Fleet, the vehicles will be unlinked from the fleet. They will keep their registrations/expiration dates. You can renew them individually.</p></div>
+      <div style="margin-top:30px"><p class="chg" style="margin:0 0 20px;font-size:16px;line-height:1.5">Want to remove this fleet? Doing so will unlink the vehicles but keep their registrations/expiration dates. You can renew them individually.</p><button type="button" class="btn btn--default chg" data-act="removeFleet" ${fleetActive() ? '' : 'disabled'}>${I.trash}Remove Fleet</button></div>
       ${learn('Learn more about Fleet Management.', 'Fleet Management help')}`;
   },
   fees() {
